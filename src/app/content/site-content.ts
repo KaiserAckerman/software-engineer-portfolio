@@ -41,7 +41,13 @@ export interface SiteContent {
     mainImageAlt: string;
     phoneImageAlt: string;
   };
-  work: { title: string; cases: CaseStudy[]; otherTitle: string; others: OtherProject[] };
+  work: {
+    title: string;
+    cases: CaseStudy[];
+    otherTitle: string;
+    personalCases: CaseStudy[];
+    others: OtherProject[];
+  };
   experience: {
     title: string;
     entries: { period: string; title: string; description: string }[];

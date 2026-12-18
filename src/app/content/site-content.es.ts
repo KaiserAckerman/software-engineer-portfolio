@@ -155,6 +155,46 @@ export const SITE_CONTENT_ES: SiteContent = {
       },
     ],
     otherTitle: 'Proyectos personales y de la universidad',
+    personalCases: [
+      {
+        id: 'pos',
+        name: 'POS Abarrotes',
+        kind: 'Punto de venta de escritorio',
+        period: 'desde diciembre de 2026',
+        problem:
+          'Mi familia atiende una tienda de abarrotes, papelería e impresiones. Necesitaba un programa que funcionara sin internet y fuera fácil de usar para personas mayores. Los puntos de venta libres que revisé eran pesados o no cubrían las impresiones que llegan por WhatsApp.',
+        results: [
+          { label: 'Estado', value: 'Versión 1.0 publicada, por instalarse en la tienda' },
+          { label: 'Pruebas automatizadas', value: '123' },
+          { label: 'Cobro con tarjeta', value: 'Probado con un pago real' },
+        ],
+        work: [
+          'Definí requerimientos, alcance y decisiones técnicas. Dirigí la programación con un asistente de IA (Claude Code), revisé cada entrega y la probé en Windows y Mac.',
+          'Cada venta se guarda en una sola transacción, y la que está en curso se recupera si se va la luz.',
+          'Cubre ventas con código de barras, inventario, corte de caja, reportes en Excel y respaldos automáticos.',
+          'Cobra con tarjeta en una terminal Mercado Pago Point.',
+          'Reúne los archivos que llegan por WhatsApp para acomodarlos e imprimirlos, y también escanea.',
+          'El escáner fallaba después de la primera hoja. Con los registros encontramos la causa y quedó corregido.',
+        ],
+        stack: 'Tauri 2, Rust, Svelte 5, TypeScript, SQLite, API de Mercado Pago y GitHub Actions.',
+        url: 'https://github.com/KaiserAckerman/pos-abarrotes',
+        urlLabel: 'Código de POS Abarrotes',
+        images: [
+          {
+            src: '/assets/projects/pos-abarrotes/vender.webp',
+            width: 1280,
+            height: 880,
+            alt: 'Pantalla de venta con productos de prueba, el total en grande y los botones Efectivo y Tarjeta',
+          },
+          {
+            src: '/assets/projects/pos-abarrotes/impresiones.webp',
+            width: 1280,
+            height: 880,
+            alt: 'Pantalla para acomodar varias fotos por hoja antes de imprimir, con imágenes de prueba',
+          },
+        ],
+      },
+    ],
     others: [
       {
         name: 'NodeKit',
@@ -231,7 +271,7 @@ export const SITE_CONTENT_ES: SiteContent = {
     learning: [
       {
         title: 'En proyectos personales y académicos',
-        items: 'React, Next.js, TypeScript, MySQL, Admin API de Shopify con GraphQL, metaobjects, GitHub Actions.',
+        items: 'Rust, Tauri, Svelte, SQLite, React, Next.js, TypeScript, MySQL, API de Mercado Pago, Admin API de Shopify con GraphQL, metaobjects, GitHub Actions.',
       },
       {
         title: 'En cursos',

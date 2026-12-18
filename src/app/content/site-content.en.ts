@@ -155,6 +155,46 @@ export const SITE_CONTENT_EN: SiteContent = {
       },
     ],
     otherTitle: 'Personal and university projects',
+    personalCases: [
+      {
+        id: 'pos',
+        name: 'POS Abarrotes',
+        kind: 'Desktop point of sale',
+        period: 'since December 2026',
+        problem:
+          'My family runs a small grocery, stationery and printing shop. It needed a program that worked offline and was easy for older people to use. The open source options I reviewed were heavy or did not cover the print jobs that arrive through WhatsApp.',
+        results: [
+          { label: 'Status', value: 'Version 1.0 released, not yet installed in the shop' },
+          { label: 'Automated tests', value: '123' },
+          { label: 'Card payments', value: 'Tested with one real payment' },
+        ],
+        work: [
+          'Defined the requirements, scope and technical decisions. Directed the coding with an AI assistant (Claude Code), reviewed each delivery and tested it on Windows and Mac.',
+          'Each sale is saved in a single transaction, and a sale in progress is recovered after a power cut.',
+          'It covers barcode sales, inventory, daily cash close, Excel reports and automatic backups.',
+          'It takes card payments on a Mercado Pago Point terminal.',
+          'It gathers the files that arrive through WhatsApp to lay them out and print them, and it also scans.',
+          'The scanner failed after the first page. The logs led us to the cause, and it is now fixed.',
+        ],
+        stack: 'Tauri 2, Rust, Svelte 5, TypeScript, SQLite, Mercado Pago API and GitHub Actions.',
+        url: 'https://github.com/KaiserAckerman/pos-abarrotes',
+        urlLabel: 'POS Abarrotes code',
+        images: [
+          {
+            src: '/assets/projects/pos-abarrotes/vender.webp',
+            width: 1280,
+            height: 880,
+            alt: 'Sales screen with test products, a large total and the cash and card buttons, in Spanish',
+          },
+          {
+            src: '/assets/projects/pos-abarrotes/impresiones.webp',
+            width: 1280,
+            height: 880,
+            alt: 'Screen for arranging several photos per sheet before printing, with test images',
+          },
+        ],
+      },
+    ],
     others: [
       {
         name: 'NodeKit',
@@ -231,7 +271,7 @@ export const SITE_CONTENT_EN: SiteContent = {
     learning: [
       {
         title: 'In personal and academic projects',
-        items: 'React, Next.js, TypeScript, MySQL, Shopify Admin API with GraphQL, metaobjects, GitHub Actions.',
+        items: 'Rust, Tauri, Svelte, SQLite, React, Next.js, TypeScript, MySQL, Mercado Pago API, Shopify Admin API with GraphQL, metaobjects, GitHub Actions.',
       },
       {
         title: 'In courses',

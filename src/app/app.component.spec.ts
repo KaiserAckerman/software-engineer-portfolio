@@ -15,7 +15,8 @@ describe('AppComponent', () => {
 
     fixture.detectChanges();
     expect(page.querySelector('h1')?.textContent).toContain(SITE_CONTENT.es.hero.title);
-    expect(page.querySelectorAll('#work article').length).toBe(SITE_CONTENT.es.work.cases.length);
+    const { cases, personalCases } = SITE_CONTENT.es.work;
+    expect(page.querySelectorAll('#work article').length).toBe(cases.length + personalCases.length);
 
     TestBed.inject(LanguageService).toggle();
     fixture.detectChanges();
