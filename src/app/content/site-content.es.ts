@@ -22,7 +22,7 @@ export const SITE_CONTENT_ES: SiteContent = {
     contact: 'Escríbeme',
     cv: 'Descargar CV',
     mainImageAlt: "Inicio de la tienda en línea de Dady'O Mezcal",
-    phoneImageAlt: 'Galería de obras de Marian Castro Garza en un teléfono',
+    phoneImageAlt: 'Menú del sitio de Marian Castro Garza en un teléfono',
   },
   work: {
     title: 'Trabajo con clientes',

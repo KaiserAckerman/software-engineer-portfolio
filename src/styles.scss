@@ -86,7 +86,14 @@
   }
 
   .shot {
-    @apply block h-auto w-full rounded border border-line;
+    @apply block h-auto w-full;
+  }
+
+  // Aprovecha el margen libre de la página y deja visible toda la captura.
+  .hero-shots {
+    @media (min-width: 1024px) {
+      margin-right: calc(-1 * clamp(0px, (100vw - 76rem) / 2, 12rem));
+    }
   }
 
   .field {

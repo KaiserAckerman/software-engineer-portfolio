@@ -22,7 +22,7 @@ export const SITE_CONTENT_EN: SiteContent = {
     contact: 'Get in touch',
     cv: 'Download CV (Spanish)',
     mainImageAlt: "Home page of the Dady'O Mezcal online store",
-    phoneImageAlt: "Marian Castro Garza's artwork gallery on a phone",
+    phoneImageAlt: "Marian Castro Garza's website menu on a phone",
   },
   work: {
     title: 'Client work',
