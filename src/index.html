@@ -1,11 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Roberto Vallejo | Ingeniero de Software</title>
+  <title>Roberto Vallejo | Desarrollador Shopify y WordPress en Cancún</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="favicon-light.svg">
+  <meta name="description" content="Roberto Vallejo, ingeniero en software en Cancún. Tiendas Shopify, temas de WordPress, rendimiento y SEO técnico para clientes en México y Estados Unidos.">
+  <link rel="canonical" href="https://robertodev.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robertodev.netlify.app/">
+  <meta property="og:title" content="Roberto Vallejo, desarrollador Shopify y WordPress">
+  <meta property="og:description" content="Tiendas y sitios en producción para clientes en México y Estados Unidos.">
+  <meta property="og:image" content="https://robertodev.netlify.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // Aplica el tema antes de pintar para evitar un destello
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('app_theme'); } catch (e) {}
+      if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

@@ -3,7 +3,7 @@
   publish = "dist/software-engineer-portfolio/browser"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22"
 
 # Configurar el plugin de Angular explícitamente (instalado localmente)
 # Esto previene que Netlify intente instalarlo automáticamente

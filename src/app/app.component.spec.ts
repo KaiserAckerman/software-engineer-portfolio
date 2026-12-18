@@ -1,29 +1,24 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { LanguageService } from './core/services/language.service';
+import { SITE_CONTENT } from './content/site-content';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
+    localStorage.setItem('app_language', 'es');
+    await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('muestra los casos de estudio y cambia de idioma', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    const page = fixture.nativeElement as HTMLElement;
 
-  it(`should have the 'software-engineer-portfolio' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('software-engineer-portfolio');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, software-engineer-portfolio');
+    expect(page.querySelector('h1')?.textContent).toContain(SITE_CONTENT.es.hero.title);
+    expect(page.querySelectorAll('#work article').length).toBe(SITE_CONTENT.es.work.cases.length);
+
+    TestBed.inject(LanguageService).toggle();
+    fixture.detectChanges();
+    expect(page.querySelector('h1')?.textContent).toContain(SITE_CONTENT.en.hero.title);
   });
 });

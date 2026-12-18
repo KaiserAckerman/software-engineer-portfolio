@@ -1,68 +1,42 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 export type Language = 'es' | 'en';
 
-const LANGUAGE_STORAGE_KEY = 'app_language';
-const DEFAULT_LANGUAGE: Language = 'es';
+const STORAGE_KEY = 'app_language';
 
-@Injectable({
-  providedIn: 'root',
-})
+const PAGE_TITLE: Record<Language, string> = {
+  es: 'Roberto Vallejo | Desarrollador Shopify y WordPress en Cancún',
+  en: 'Roberto Vallejo | Shopify and WordPress developer in Cancún',
+};
+
+@Injectable({ providedIn: 'root' })
 export class LanguageService {
-  private readonly languageSubject = new BehaviorSubject<Language>(this.resolveInitialLanguage());
-  readonly language$ = this.languageSubject.asObservable();
+  private readonly language = signal<Language>(this.resolveInitial());
+  readonly current = this.language.asReadonly();
 
   constructor() {
-    this.applyLanguage(this.languageSubject.value);
+    this.apply(this.current());
   }
 
-  get current(): Language {
-    return this.languageSubject.value;
-  }
-
-  setLanguage(lang: Language): void {
-    if (lang === this.current) return;
-    this.languageSubject.next(lang);
+  toggle(): void {
+    const next: Language = this.current() === 'es' ? 'en' : 'es';
+    this.language.set(next);
     if (typeof window !== 'undefined') {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+      localStorage.setItem(STORAGE_KEY, next);
     }
-    this.applyLanguage(lang);
+    this.apply(next);
   }
 
-  toggle(): Language {
-    const next: Language = this.current === 'es' ? 'en' : 'es';
-    this.setLanguage(next);
-    return next;
+  private resolveInitial(): Language {
+    if (typeof window === 'undefined') return 'es';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'es' || stored === 'en') return stored;
+    return navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es';
   }
 
-  private resolveInitialLanguage(): Language {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (stored === 'es' || stored === 'en') return stored;
-      const navLang = navigator.language?.toLowerCase();
-      if (navLang.startsWith('es')) return 'es';
-      if (navLang.startsWith('en')) return 'en';
-    }
-    return DEFAULT_LANGUAGE;
-  }
-
-  private applyLanguage(lang: Language): void {
+  private apply(lang: Language): void {
     if (typeof document === 'undefined') return;
     document.documentElement.lang = lang;
-    
-    // Actualizar el título de la página según el idioma
-    this.updatePageTitle(lang);
-  }
-
-  private updatePageTitle(lang: Language): void {
-    if (typeof document === 'undefined') return;
-    
-    const titles = {
-      es: 'Roberto Vallejo | Ingeniero de Software',
-      en: 'Roberto Vallejo | Software Engineer'
-    };
-    
-    document.title = titles[lang];
+    document.title = PAGE_TITLE[lang];
   }
 }

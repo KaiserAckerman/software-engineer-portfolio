@@ -1,88 +1,42 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { ScrollRevealDirective } from '../../shared/directives/scroll-reveal.directive';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import { LanguageService } from '../../core/services/language.service';
-import { ContactModalService } from '../../core/services/contact-modal.service';
+import { EMAIL, PROFILE_LINKS } from '../../content/links';
+import { SITE_CONTENT } from '../../content/site-content';
+
+type FormStatus = 'idle' | 'sending' | 'sent' | 'invalid' | 'failed';
 
 @Component({
   selector: 'app-contact',
-  imports: [ScrollRevealDirective],
+  imports: [FormsModule],
   templateUrl: './contact.component.html',
-  styleUrl: './contact.component.scss'
 })
-export class ContactComponent implements OnInit {
-  currentLanguage = signal<'es' | 'en'>('es');
+export class ContactComponent {
+  private readonly language = inject(LanguageService);
+  protected readonly text = computed(() => SITE_CONTENT[this.language.current()].contact);
+  protected readonly email = EMAIL;
+  protected readonly profileLinks = PROFILE_LINKS;
+  protected readonly status = signal<FormStatus>('idle');
 
-  constructor(
-    private languageService: LanguageService,
-    private contactModalService: ContactModalService
-  ) {}
+  protected async submit(form: NgForm): Promise<void> {
+    if (form.invalid) {
+      this.status.set('invalid');
+      return;
+    }
 
-  ngOnInit(): void {
-    this.currentLanguage.set(this.languageService.current);
-    this.languageService.language$.subscribe(lang => this.currentLanguage.set(lang));
-  }
-
-  get title(): string {
-    return this.currentLanguage() === 'es' ? 'Contacto' : 'Contact';
-  }
-
-  get subtitle(): string {
-    return this.currentLanguage() === 'es'
-      ? 'Estoy abierto a nuevas oportunidades'
-      : 'I am open to new opportunities';
-  }
-
-  get availableLabel(): string {
-    return this.currentLanguage() === 'es' ? 'Disponible' : 'Available';
-  }
-
-  get availableDesc(): string {
-    return this.currentLanguage() === 'es'
-      ? 'Buscando nuevas oportunidades'
-      : 'Looking for new opportunities';
-  }
-
-  get workTypeLabel(): string {
-    return this.currentLanguage() === 'es' ? 'Tipo de Trabajo' : 'Work Type';
-  }
-
-  get workTypeDesc(): string {
-    return this.currentLanguage() === 'es'
-      ? 'Remoto · Híbrido · Presencial'
-      : 'Remote · Hybrid · On-site';
-  }
-
-  get responseLabel(): string {
-    return this.currentLanguage() === 'es' ? 'Tiempo de Respuesta' : 'Response Time';
-  }
-
-  get responseDesc(): string {
-    return this.currentLanguage() === 'es'
-      ? 'Generalmente respondo dentro de 24 horas'
-      : 'I usually respond within 24 hours';
-  }
-
-  get immediateLabel(): string {
-    return this.currentLanguage() === 'es' ? 'Disponibilidad Inmediata' : 'Immediate Availability';
-  }
-
-  get immediateDesc(): string {
-    return this.currentLanguage() === 'es'
-      ? 'Listo para empezar en nuevos proyectos'
-      : 'Ready to start on new projects';
-  }
-
-  get ctaText(): string {
-    return this.currentLanguage() === 'es'
-      ? '¿Tienes un proyecto en mente? ¡Hablemos!'
-      : 'Have a project in mind? Let\'s talk!';
-  }
-
-  get contactButtonLabel(): string {
-    return this.currentLanguage() === 'es' ? 'Contactar' : 'Contact me';
-  }
-
-  openContactModal(): void {
-    this.contactModalService.open();
+    this.status.set('sending');
+    try {
+      // Netlify Forms recibe el envío como formulario codificado en la raíz del sitio.
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'contact', ...form.value }).toString(),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.resetForm({ 'bot-field': '' });
+      this.status.set('sent');
+    } catch {
+      this.status.set('failed');
+    }
   }
 }

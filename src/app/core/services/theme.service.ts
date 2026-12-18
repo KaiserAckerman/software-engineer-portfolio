@@ -1,95 +1,26 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'app_theme';
+// La misma clave se lee en index.html para aplicar el tema antes de pintar.
+const STORAGE_KEY = 'app_theme';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly prefersDark = () =>
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  private readonly theme = signal<Theme>(this.resolveInitial());
+  readonly current = this.theme.asReadonly();
 
-  private readonly storedTheme = (): Theme | null => {
-    if (typeof window === 'undefined') return null;
-    const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    return raw === 'light' || raw === 'dark' ? raw : null;
-  };
-
-  private readonly themeSubject = new BehaviorSubject<Theme>(this.resolveInitialTheme());
-
-  readonly theme$ = this.themeSubject.asObservable();
-
-  constructor() {
-    // Aplicar tema sin favicon primero (por si el DOM aún no está listo)
-    if (typeof document !== 'undefined') {
-      const root = document.documentElement;
-      const theme = this.themeSubject.value;
-      root.classList.remove('light', 'dark');
-      if (theme === 'dark') {
-        root.classList.add('dark');
-      }
-    }
-
-    // Asegurar que el favicon se cargue después de que el DOM esté listo
-    if (typeof window !== 'undefined') {
-      // Usar setTimeout para asegurar que el DOM esté completamente cargado
-      setTimeout(() => {
-        this.updateFavicon(this.themeSubject.value);
-      }, 100);
-    }
+  toggle(): void {
+    const next: Theme = this.current() === 'dark' ? 'light' : 'dark';
+    this.theme.set(next);
+    localStorage.setItem(STORAGE_KEY, next);
+    document.documentElement.classList.toggle('dark', next === 'dark');
   }
 
-  get current(): Theme {
-    return this.themeSubject.value;
-  }
-
-  setTheme(theme: Theme): void {
-    this.themeSubject.next(theme);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    }
-    this.applyTheme(theme);
-  }
-
-  toggle(): Theme {
-    const next: Theme = this.current === 'dark' ? 'light' : 'dark';
-    this.setTheme(next);
-    return next;
-  }
-
-  private resolveInitialTheme(): Theme {
-    const stored = this.storedTheme();
-    if (stored) return stored;
-    return this.prefersDark() ? 'dark' : 'light';
-  }
-
-  private applyTheme(theme: Theme): void {
-    if (typeof document === 'undefined') return;
-    const root = document.documentElement;
-    // Remover ambas clases primero
-    root.classList.remove('light', 'dark');
-    // Agregar solo la clase correspondiente (Tailwind usa 'dark' para dark mode)
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    }
-    // Para light mode, no necesitamos agregar clase, solo asegurarnos de que 'dark' no esté
-
-    // Actualizar favicon según el tema
-    this.updateFavicon(theme);
-  }
-
-  private updateFavicon(theme: Theme): void {
-    if (typeof document === 'undefined') return;
-
-    const link = document.querySelector('link[rel="icon"]') as HTMLLinkElement;
-    if (link) {
-      const baseHref = theme === 'dark' ? 'favicon-dark.svg' : 'favicon-light.svg';
-      link.href = `${baseHref}?t=${Date.now()}`;
-    }
+  private resolveInitial(): Theme {
+    if (typeof window === 'undefined') return 'light';
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 }
