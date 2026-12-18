@@ -1,5 +1,5 @@
-export const EMAIL = 'robertodev2002@gmail.com';
-export const CV_PATH = '/assets/Roberto-Vallejo-CV.pdf';
+export const EMAIL = 'vallejoroberto19@gmail.com';
+export const CV_PATH = '/assets/Roberto-Vallejo-CV-Ingeniero-Software.pdf';
 
 export const PROFILE_LINKS = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/roberto-vallejo-9254b5286/' },
